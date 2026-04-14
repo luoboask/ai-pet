@@ -1,0 +1,73 @@
+{
+  "common": {
+    "appName": "AI 宠物",
+    "loading": "加载中...",
+    "confirm": "确定",
+    "cancel": "取消",
+    "back": "返回",
+    "save": "保存",
+    "settings": "设置"
+  },
+  "adopt": {
+    "title": "偶遇",
+    "encounterText": "你在{scene}发现了一只小动物...",
+    "description": "它是{description}",
+    "keepButton": "收留它",
+    "nextButton": "再看看",
+    "namingTitle": "给它取个名字吧",
+    "namingPlaceholder": "输入名字...",
+    "confirmAdopt": "确定领养",
+    "back": "返回",
+    "welcome": "欢迎回家，{name}！"
+  },
+  "home": {
+    "title": "主页",
+    "exploring": "{name} 正在探索中...",
+    "sleeping": "{name} 睡着了 zzZ",
+    "status": "状态"
+  },
+  "actions": {
+    "chat": "聊天",
+    "feed": "喂食",
+    "play": "玩耍",
+    "explore": "探索",
+    "collection": "收藏品",
+    "profile": "档案"
+  },
+  "stats": {
+    "hunger": "饥饿",
+    "happiness": "快乐",
+    "energy": "体力",
+    "health": "健康",
+    "affection": "亲密",
+    "curiosity": "好奇心"
+  },
+  "explore": {
+    "title": "探索",
+    "depart": "出发探索",
+    "inProgress": "探索中...",
+    "returnedTitle": "{name} 回来了！",
+    "destination": "目的地：{destination}",
+    "discoveryTitle": "发现了",
+    "collectionTitle": "收藏品",
+    "rarity": {
+      "common": "普通",
+      "uncommon": "少见",
+      "rare": "稀有",
+      "legendary": "传说"
+    }
+  },
+  "chat": {
+    "title": "和 {name} 聊天",
+    "inputPlaceholder": "说点什么...",
+    "send": "发送"
+  },
+  "profile": {
+    "title": "{name} 的档案",
+    "adoptionStory": "我们的相遇",
+    "stage": "成长阶段",
+    "species": "物种",
+    "personality": "性格",
+    "bornAt": "来到身边的日子"
+  }
+}

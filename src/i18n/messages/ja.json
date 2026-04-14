@@ -1,0 +1,73 @@
+{
+  "common": {
+    "appName": "AI ペット",
+    "loading": "読み込み中...",
+    "confirm": "確認",
+    "cancel": "キャンセル",
+    "back": "戻る",
+    "save": "保存",
+    "settings": "設定"
+  },
+  "adopt": {
+    "title": "出会い",
+    "encounterText": "{scene}で小さな動物を見つけた...",
+    "description": "{description}",
+    "keepButton": "この子にする",
+    "nextButton": "他の子を見る",
+    "namingTitle": "名前をつけてあげよう",
+    "namingPlaceholder": "名前を入力...",
+    "confirmAdopt": "お迎えする",
+    "back": "戻る",
+    "welcome": "おかえり、{name}！"
+  },
+  "home": {
+    "title": "ホーム",
+    "exploring": "{name} は探索中...",
+    "sleeping": "{name} は寝ている zzZ",
+    "status": "ステータス"
+  },
+  "actions": {
+    "chat": "チャット",
+    "feed": "ごはん",
+    "play": "あそぶ",
+    "explore": "探索",
+    "collection": "コレクション",
+    "profile": "プロフィール"
+  },
+  "stats": {
+    "hunger": "空腹",
+    "happiness": "幸福",
+    "energy": "体力",
+    "health": "健康",
+    "affection": "親密度",
+    "curiosity": "好奇心"
+  },
+  "explore": {
+    "title": "探索",
+    "depart": "探索に出発",
+    "inProgress": "探索中...",
+    "returnedTitle": "{name} が帰ってきた！",
+    "destination": "目的地：{destination}",
+    "discoveryTitle": "発見",
+    "collectionTitle": "コレクション",
+    "rarity": {
+      "common": "ノーマル",
+      "uncommon": "アンコモン",
+      "rare": "レア",
+      "legendary": "レジェンド"
+    }
+  },
+  "chat": {
+    "title": "{name} とチャット",
+    "inputPlaceholder": "何か話そう...",
+    "send": "送信"
+  },
+  "profile": {
+    "title": "{name} のプロフィール",
+    "adoptionStory": "出会いの物語",
+    "stage": "成長段階",
+    "species": "種族",
+    "personality": "性格",
+    "bornAt": "出会った日"
+  }
+}

@@ -1,0 +1,500 @@
+.pet-svg-container {
+  position: relative;
+  display: inline-block;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.08));
+}
+
+/* ================================================
+   尾巴
+   ================================================ */
+.pet-tail {
+  transform-origin: 142px 158px;
+  animation: tail-wag 1.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(-8deg); }
+  35% { transform: rotate(14deg); }
+  65% { transform: rotate(-4deg); }
+}
+
+/* ================================================
+   呼吸 idle — 头微浮、身体微缩、瞳孔微移
+   ================================================ */
+.pet-anim-breathe .pet-head {
+  animation: breathe-head 3.5s ease-in-out infinite;
+}
+.pet-anim-breathe .pet-body {
+  animation: breathe-body 3.5s ease-in-out infinite;
+}
+.pet-anim-breathe .pet-pupil {
+  animation: pupil-drift 6s ease-in-out infinite;
+}
+.pet-anim-breathe .pet-shadow {
+  animation: shadow-breathe 3.5s ease-in-out infinite;
+}
+@keyframes breathe-head {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes breathe-body {
+  0%, 100% { transform: scaleY(1) translateY(0); }
+  50% { transform: scaleY(0.98) translateY(1px); }
+}
+@keyframes pupil-drift {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(2px); }
+  50% { transform: translateX(0); }
+  75% { transform: translateX(-2px); }
+}
+@keyframes shadow-breathe {
+  0%, 100% { transform: scaleX(1); opacity: 0.08; }
+  50% { transform: scaleX(0.92); opacity: 0.1; }
+}
+
+/* ================================================
+   弹跳 happy — 全身弹跳 + 尾巴疯摇 + 腮红更红
+   ================================================ */
+.pet-anim-bounce svg {
+  animation: bounce-body 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+.pet-anim-bounce .pet-tail {
+  animation: tail-wag-fast 0.35s ease-in-out infinite;
+}
+.pet-anim-bounce .pet-blush {
+  animation: blush-glow 0.55s ease-in-out infinite;
+}
+.pet-anim-bounce .pet-shadow {
+  animation: shadow-bounce 0.55s ease-in-out infinite;
+}
+@keyframes bounce-body {
+  0%, 100% { transform: translateY(0) scaleY(1) scaleX(1); }
+  15% { transform: translateY(3px) scaleY(0.92) scaleX(1.05); }
+  45% { transform: translateY(-16px) scaleY(1.04) scaleX(0.97); }
+  75% { transform: translateY(2px) scaleY(0.96) scaleX(1.02); }
+}
+@keyframes tail-wag-fast {
+  0%, 100% { transform: rotate(-15deg); }
+  50% { transform: rotate(20deg); }
+}
+@keyframes blush-glow {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 0.85; }
+}
+@keyframes shadow-bounce {
+  0%, 100% { transform: scaleX(1); opacity: 0.08; }
+  45% { transform: scaleX(0.7); opacity: 0.04; }
+  75% { transform: scaleX(1.1); opacity: 0.1; }
+}
+
+/* ================================================
+   蹭蹭 nuzzle / purr — 左右摇头 + 身体靠近
+   ================================================ */
+.pet-anim-nuzzle .pet-head {
+  animation: nuzzle-head 0.8s ease-in-out infinite;
+}
+.pet-anim-nuzzle .pet-body {
+  animation: nuzzle-body 0.8s ease-in-out infinite;
+}
+.pet-anim-nuzzle .pet-tail {
+  animation: tail-wag-fast 0.5s ease-in-out infinite;
+}
+.pet-anim-nuzzle .pet-blush {
+  animation: blush-glow 0.8s ease-in-out infinite;
+}
+@keyframes nuzzle-head {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  30% { transform: translateX(8px) rotate(5deg); }
+  70% { transform: translateX(-8px) rotate(-5deg); }
+}
+@keyframes nuzzle-body {
+  0%, 100% { transform: translateX(0); }
+  30% { transform: translateX(4px); }
+  70% { transform: translateX(-4px); }
+}
+
+/* ================================================
+   睡觉 sleep — 侧卧微起伏 + zzz 每个字母交替浮动
+   ================================================ */
+.pet-anim-sleep svg {
+  animation: sleep-body 4.5s ease-in-out infinite;
+}
+.pet-anim-sleep .pet-tail {
+  animation: tail-sleep 5s ease-in-out infinite;
+}
+.pet-anim-sleep .pet-shadow {
+  animation: shadow-breathe 4.5s ease-in-out infinite;
+}
+@keyframes sleep-body {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(3px) rotate(2deg); }
+}
+@keyframes tail-sleep {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+.zzz.z1 { animation: zzz-1 3s ease-in-out infinite; }
+.zzz.z2 { animation: zzz-2 3s ease-in-out infinite 0.4s; }
+.zzz.z3 { animation: zzz-3 3s ease-in-out infinite 0.8s; }
+@keyframes zzz-1 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.7; }
+  50% { transform: translate(4px, -10px); opacity: 1; }
+}
+@keyframes zzz-2 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.5; }
+  50% { transform: translate(3px, -8px); opacity: 0.8; }
+}
+@keyframes zzz-3 {
+  0%, 100% { transform: translate(0, 0); opacity: 0.3; }
+  50% { transform: translate(2px, -6px); opacity: 0.6; }
+}
+
+/* ================================================
+   吃东西 eat — 头部啄食 + 身体前倾 + 食物缩放
+   ================================================ */
+.pet-anim-eat .pet-head {
+  transform-origin: 100px 120px;
+  animation: eat-bob 0.5s ease-in-out infinite;
+}
+.pet-anim-eat .pet-body {
+  animation: eat-body-lean 0.5s ease-in-out infinite;
+}
+.pet-anim-eat .pet-food {
+  animation: food-munch 0.5s ease-in-out infinite;
+}
+.pet-anim-eat .pet-tail {
+  animation: tail-wag-fast 0.6s ease-in-out infinite;
+}
+@keyframes eat-bob {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  40% { transform: translateY(6px) rotate(-5deg); }
+  60% { transform: translateY(6px) rotate(-5deg); }
+}
+@keyframes eat-body-lean {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+@keyframes food-munch {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(0.7) translateY(-3px); opacity: 0.6; }
+  60% { transform: scale(0.9); opacity: 0.9; }
+}
+
+/* ================================================
+   走路 walk — 身体倾斜摇摆 + 腿交替迈步 + 灰尘
+   ================================================ */
+.pet-anim-walk svg {
+  animation: walk-sway 0.7s ease-in-out infinite;
+}
+.pet-anim-walk .pet-leg-left {
+  animation: leg-left-step 0.35s ease-in-out infinite;
+}
+.pet-anim-walk .pet-leg-right {
+  animation: leg-right-step 0.35s ease-in-out infinite 0.175s;
+}
+.pet-anim-walk .pet-head {
+  animation: walk-head-bob 0.35s ease-in-out infinite;
+}
+.pet-anim-walk .pet-shadow {
+  animation: shadow-walk 0.7s ease-in-out infinite;
+}
+@keyframes walk-sway {
+  0%, 100% { transform: translateX(0) rotate(0deg); }
+  25% { transform: translateX(5px) rotate(2deg); }
+  75% { transform: translateX(-5px) rotate(-2deg); }
+}
+@keyframes leg-left-step {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes leg-right-step {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+@keyframes walk-head-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes shadow-walk {
+  0%, 100% { transform: translateX(0) scaleX(1); }
+  25% { transform: translateX(4px) scaleX(0.95); }
+  75% { transform: translateX(-4px) scaleX(0.95); }
+}
+
+/* 小跑 trot（探索归来） */
+.pet-anim-trot svg {
+  animation: walk-sway 0.5s ease-in-out infinite;
+}
+.pet-anim-trot .pet-leg-left {
+  animation: leg-left-step 0.25s ease-in-out infinite;
+}
+.pet-anim-trot .pet-leg-right {
+  animation: leg-right-step 0.25s ease-in-out infinite 0.125s;
+}
+.pet-anim-trot .pet-tail {
+  animation: tail-wag-fast 0.3s ease-in-out infinite;
+}
+
+/* 灰尘粒子 */
+.dust { opacity: 0; }
+.dust.d1 { animation: dust-puff 0.7s ease-out infinite; }
+.dust.d2 { animation: dust-puff 0.7s ease-out infinite 0.2s; }
+.dust.d3 { animation: dust-puff 0.7s ease-out infinite 0.4s; }
+@keyframes dust-puff {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  30% { opacity: 0.5; }
+  100% { opacity: 0; transform: translate(-8px, -10px) scale(1.5); }
+}
+
+/* ================================================
+   伤心 sad — 整体下沉 + 尾巴低垂 + 泪滴
+   ================================================ */
+.pet-anim-sad svg {
+  animation: sad-droop 3.5s ease-in-out infinite;
+}
+.pet-anim-sad .pet-head {
+  animation: sad-head 3.5s ease-in-out infinite;
+}
+.pet-anim-sad .pet-tail {
+  animation: tail-droop 4s ease-in-out infinite;
+}
+.pet-anim-sad .pet-ear-left {
+  animation: ear-droop-left 3.5s ease-in-out infinite !important;
+}
+.pet-anim-sad .pet-ear-right {
+  animation: ear-droop-right 3.5s ease-in-out infinite !important;
+}
+@keyframes sad-droop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+@keyframes sad-head {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(3px) rotate(-3deg); }
+}
+@keyframes tail-droop {
+  0%, 100% { transform: rotate(-18deg); }
+  50% { transform: rotate(-25deg); }
+}
+@keyframes ear-droop-left {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-10deg); }
+}
+@keyframes ear-droop-right {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+.sad-drop { opacity: 0; }
+.sad-drop.sd1 { animation: tear-fall 2.5s ease-in infinite; }
+.sad-drop.sd2 { animation: tear-fall 2.5s ease-in infinite 1.2s; }
+@keyframes tear-fall {
+  0% { opacity: 0; transform: translateY(0); }
+  20% { opacity: 0.8; }
+  100% { opacity: 0; transform: translateY(25px); }
+}
+
+/* ================================================
+   跳起 jump — 蓄力→跳→落地压扁
+   ================================================ */
+.pet-anim-jump svg {
+  animation: jump-up 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pet-anim-jump .pet-shadow {
+  animation: shadow-jump 0.7s ease-in-out;
+}
+@keyframes jump-up {
+  0% { transform: translateY(0) scaleY(1) scaleX(1); }
+  10% { transform: translateY(5px) scaleY(0.85) scaleX(1.1); }
+  45% { transform: translateY(-25px) scaleY(1.08) scaleX(0.95); }
+  80% { transform: translateY(3px) scaleY(0.9) scaleX(1.06); }
+  100% { transform: translateY(0) scaleY(1) scaleX(1); }
+}
+@keyframes shadow-jump {
+  0%, 100% { transform: scaleX(1); opacity: 0.08; }
+  45% { transform: scaleX(0.5); opacity: 0.03; }
+  80% { transform: scaleX(1.15); opacity: 0.1; }
+}
+
+/* ================================================
+   扭动 wiggle / roll
+   ================================================ */
+.pet-anim-wiggle svg {
+  animation: wiggle-full 0.5s ease-in-out infinite;
+}
+.pet-anim-wiggle .pet-tail {
+  animation: tail-wag-fast 0.25s ease-in-out infinite;
+}
+@keyframes wiggle-full {
+  0%, 100% { transform: rotate(0) scaleX(1); }
+  25% { transform: rotate(-6deg) scaleX(1.03); }
+  75% { transform: rotate(6deg) scaleX(1.03); }
+}
+
+/* ================================================
+   伸懒腰 stretch
+   ================================================ */
+.pet-anim-stretch svg {
+  animation: stretch-anim 1.5s ease-in-out;
+}
+.pet-anim-stretch .pet-head {
+  animation: stretch-head 1.5s ease-in-out;
+}
+@keyframes stretch-anim {
+  0%, 100% { transform: scaleY(1) scaleX(1); }
+  30% { transform: scaleY(0.85) scaleX(1.1); }
+  60% { transform: scaleY(1.1) scaleX(0.95); }
+}
+@keyframes stretch-head {
+  0%, 100% { transform: translateY(0); }
+  30% { transform: translateY(5px); }
+  60% { transform: translateY(-8px); }
+}
+
+/* ================================================
+   害羞 shy — 缩小 + 脸偏
+   ================================================ */
+.pet-anim-shy svg {
+  animation: shy-shrink 2s ease-in-out infinite;
+}
+.pet-anim-shy .pet-head {
+  animation: shy-turn 2s ease-in-out infinite;
+}
+.pet-anim-shy .pet-blush {
+  animation: blush-glow 1s ease-in-out infinite;
+}
+@keyframes shy-shrink {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(0.95) translateY(3px); }
+}
+@keyframes shy-turn {
+  0%, 100% { transform: rotate(0); }
+  50% { transform: rotate(-6deg) translateX(-3px); }
+}
+
+/* ================================================
+   耳朵微动 — 随机抽动
+   ================================================ */
+.pet-ear-left {
+  transform-origin: 65px 55px;
+  animation: ear-twitch-left 5s ease-in-out infinite;
+}
+.pet-ear-right {
+  transform-origin: 135px 55px;
+  animation: ear-twitch-right 5.5s ease-in-out infinite;
+}
+@keyframes ear-twitch-left {
+  0%, 85%, 100% { transform: rotate(0); }
+  88% { transform: rotate(-12deg); }
+  91% { transform: rotate(2deg); }
+  94% { transform: rotate(-5deg); }
+  97% { transform: rotate(0); }
+}
+@keyframes ear-twitch-right {
+  0%, 82%, 100% { transform: rotate(0); }
+  85% { transform: rotate(12deg); }
+  88% { transform: rotate(-2deg); }
+  91% { transform: rotate(5deg); }
+  94% { transform: rotate(0); }
+}
+
+/* ================================================
+   胡须 — 轻微抖动
+   ================================================ */
+.whisker {
+  opacity: 0.4;
+}
+.whisker.wl1 { animation: whisker-left 3s ease-in-out infinite; }
+.whisker.wl2 { animation: whisker-left 3s ease-in-out infinite 0.3s; }
+.whisker.wl3 { animation: whisker-left 3s ease-in-out infinite 0.6s; }
+.whisker.wr1 { animation: whisker-right 3s ease-in-out infinite 0.15s; }
+.whisker.wr2 { animation: whisker-right 3s ease-in-out infinite 0.45s; }
+.whisker.wr3 { animation: whisker-right 3s ease-in-out infinite 0.75s; }
+@keyframes whisker-left {
+  0%, 100% { transform: rotate(0); opacity: 0.4; }
+  50% { transform: rotate(-3deg) translateY(-1px); opacity: 0.55; }
+}
+@keyframes whisker-right {
+  0%, 100% { transform: rotate(0); opacity: 0.4; }
+  50% { transform: rotate(3deg) translateY(-1px); opacity: 0.55; }
+}
+
+/* ================================================
+   粒子特效（开心时的星星爱心）
+   ================================================ */
+.particle {
+  opacity: 0;
+}
+.particle.p1 { animation: particle-float 1.8s ease-out infinite; }
+.particle.p2 { animation: particle-float 1.8s ease-out infinite 0.3s; }
+.particle.p3 { animation: particle-float 1.8s ease-out infinite 0.6s; }
+.particle.p4 { animation: particle-float 1.8s ease-out infinite 0.9s; }
+.particle.p5 { animation: particle-float 1.8s ease-out infinite 1.2s; }
+@keyframes particle-float {
+  0% { opacity: 0; transform: translateY(10px) scale(0.5); }
+  20% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 0.8; transform: translateY(-15px) scale(1.1); }
+  100% { opacity: 0; transform: translateY(-25px) scale(0.8); }
+}
+
+/* ================================================
+   狗的耳朵 — 晃动
+   ================================================ */
+.pet-ears-dog .pet-ear-left {
+  transform-origin: 58px 72px;
+  animation: dog-ear-flop-l 2.5s ease-in-out infinite;
+}
+.pet-ears-dog .pet-ear-right {
+  transform-origin: 142px 72px;
+  animation: dog-ear-flop-r 2.8s ease-in-out infinite;
+}
+@keyframes dog-ear-flop-l {
+  0%, 80%, 100% { transform: rotate(0); }
+  85% { transform: rotate(-8deg); }
+  90% { transform: rotate(2deg); }
+  95% { transform: rotate(-3deg); }
+}
+@keyframes dog-ear-flop-r {
+  0%, 78%, 100% { transform: rotate(0); }
+  83% { transform: rotate(8deg); }
+  88% { transform: rotate(-2deg); }
+  93% { transform: rotate(3deg); }
+}
+
+/* === Sick === */
+.pet-anim-sick { animation: sick-sway 3s ease-in-out infinite; }
+.pet-anim-sick .pet-head { animation: sick-head-droop 3s ease-in-out infinite; }
+.pet-anim-sick .pet-tail { animation: tail-droop 4s ease-in-out infinite; }
+.pet-anim-sick .pet-shadow { animation: none; }
+
+@keyframes sick-sway {
+  0%, 100% { transform: translateX(0) rotate(0); }
+  25% { transform: translateX(-2px) rotate(-1deg); }
+  75% { transform: translateX(2px) rotate(1deg); }
+}
+@keyframes sick-head-droop {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(3px) rotate(-2deg); }
+}
+
+.pet-sick-fx .sick-sweat { animation: sweat-drip 2s ease-in infinite; }
+.pet-sick-fx .s2 { animation-delay: 0.8s; }
+@keyframes sweat-drip {
+  0% { opacity: 0.8; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(12px); }
+}
+
+/* Micro idle animations for aliveness */
+@keyframes ear-micro-twitch {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-12deg); }
+}
+@keyframes head-micro-tilt {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(4deg); }
+  70% { transform: rotate(-3deg); }
+}
+@keyframes tail-micro-wag {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(8deg); }
+}

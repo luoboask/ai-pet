@@ -1,0 +1,52 @@
+{
+  "adopt-ai-bubble": {
+    "frameCount": 24,
+    "frameW": 153,
+    "frameH": 304
+  },
+  "adopt-ai-cloud": {
+    "frameCount": 24,
+    "frameW": 146,
+    "frameH": 281
+  },
+  "adopt-ai-ink": {
+    "frameCount": 24,
+    "frameW": 151,
+    "frameH": 293
+  },
+  "adopt-ai-star": {
+    "frameCount": 24,
+    "frameW": 152,
+    "frameH": 251
+  },
+  "adopt-cat-black": {
+    "frameCount": 24,
+    "frameW": 152,
+    "frameH": 304
+  },
+  "adopt-cat-orange": {
+    "frameCount": 24,
+    "frameW": 153,
+    "frameH": 304
+  },
+  "adopt-cat-white": {
+    "frameCount": 24,
+    "frameW": 151,
+    "frameH": 226
+  },
+  "adopt-dog-cream": {
+    "frameCount": 24,
+    "frameW": 153,
+    "frameH": 291
+  },
+  "adopt-dog-golden": {
+    "frameCount": 24,
+    "frameW": 153,
+    "frameH": 294
+  },
+  "adopt-dog-gray": {
+    "frameCount": 24,
+    "frameW": 153,
+    "frameH": 297
+  }
+}

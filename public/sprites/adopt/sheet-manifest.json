@@ -1,0 +1,42 @@
+{
+  "adopt-ai-bubble": {
+    "cellW": 136,
+    "cellH": 174
+  },
+  "adopt-ai-cloud": {
+    "cellW": 143,
+    "cellH": 200
+  },
+  "adopt-ai-ink": {
+    "cellW": 147,
+    "cellH": 269
+  },
+  "adopt-ai-star": {
+    "cellW": 151,
+    "cellH": 249
+  },
+  "adopt-cat-black": {
+    "cellW": 141,
+    "cellH": 222
+  },
+  "adopt-cat-orange": {
+    "cellW": 153,
+    "cellH": 300
+  },
+  "adopt-cat-white": {
+    "cellW": 149,
+    "cellH": 202
+  },
+  "adopt-dog-cream": {
+    "cellW": 151,
+    "cellH": 289
+  },
+  "adopt-dog-golden": {
+    "cellW": 156,
+    "cellH": 225
+  },
+  "adopt-dog-gray": {
+    "cellW": 154,
+    "cellH": 220
+  }
+}

@@ -1,0 +1,128 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  image     String?
+  pet       Pet?
+  accounts  Account[]
+  sessions  Session[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String?
+  access_token      String?
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String?
+  session_state     String?
+  user              User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Pet {
+  id            String        @id @default(cuid())
+  name          String
+  species       String        @default("cat")
+  speciesName   String?
+  stage         String        @default("BABY")
+  stats         String        // JSON: PetStats
+  personality   String        // JSON: PetPersonality
+  appearance    String        // JSON: PetAppearanceConfig
+  adoptionScene String        // JSON: AdoptionScene
+  isSick        Boolean       @default(false)
+  sickSince     DateTime?
+  isDeparted    Boolean       @default(false)
+  departedAt    DateTime?
+  poopCount     Int           @default(0)
+  lastPoopAt    DateTime      @default(now())
+  lightsOff     Boolean       @default(false)
+  snackCount    Int           @default(0) // daily snack tracker (reset by tick)
+  snackDate     String        @default("") // date string for daily reset
+  careHistory   String        @default("[]") // JSON: CareSnapshot[]
+  careQuality   String        @default("good") // excellent | good | poor
+  careMissCount Int           @default(0)
+  activeCareCall String?      // JSON: { type, calledAt } — current unresolved care call
+  bornAt        DateTime      @default(now())
+  lastTickAt    DateTime      @default(now())
+  owner         User          @relation(fields: [ownerId], references: [id])
+  ownerId       String        @unique
+  memories      Memory[]
+  chatHistory   ChatMessage[]
+  explorations  Exploration[]
+  discoveries   DiscoveryItem[]
+}
+
+model Memory {
+  id         String   @id @default(cuid())
+  type       String   // SHORT_TERM | LONG_TERM | PERSONALITY
+  content    String
+  emotion    String?
+  importance Int      @default(5)
+  pet        Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  petId      String
+  createdAt  DateTime @default(now())
+}
+
+model ChatMessage {
+  id        String   @id @default(cuid())
+  role      String   // user | pet
+  content   String
+  mood      String?
+  pet       Pet      @relation(fields: [petId], references: [id], onDelete: Cascade)
+  petId     String
+  createdAt DateTime @default(now())
+}
+
+model Exploration {
+  id          String          @id @default(cuid())
+  destination String
+  status      String          @default("IN_PROGRESS")
+  departedAt  DateTime        @default(now())
+  returnedAt  DateTime?
+  duration    Int
+  story       String?
+  statsEffect String?         // JSON: Partial<PetStats>
+  pet         Pet             @relation(fields: [petId], references: [id], onDelete: Cascade)
+  petId       String
+  discoveries DiscoveryItem[]
+}
+
+model DiscoveryItem {
+  id            String      @id @default(cuid())
+  name          String
+  type          String      // item | friend | place | secret
+  description   String
+  rarity        String      // common | uncommon | rare | legendary
+  icon          String?
+  exploration   Exploration @relation(fields: [explorationId], references: [id], onDelete: Cascade)
+  explorationId String
+  pet           Pet         @relation(fields: [petId], references: [id], onDelete: Cascade)
+  petId         String
+  createdAt     DateTime    @default(now())
+}
